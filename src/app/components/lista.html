@@ -1,0 +1,22 @@
+<div class="lista-container">
+    <h2>Catalogo de personajes</h2>
+
+    @if (cargando()) {
+        <div class="estado cargando">
+            <p>cargando personajes</p>
+        </div>
+    } @else if (error()) {
+        <div class="estado error">
+            <p>{{error()}}</p>
+            <button (click)="cargarPersonajes()"> Reintentar </button>
+        </div>
+    } @else {
+        <div class="grid-personajes">
+            @for (p of personajes(); track p.id){
+                <app-tarjeta [personaje]="p"/>
+            } @empty {
+                <p>No hay resultados</p>
+            }
+        </div>
+    }
+</div>
