@@ -9,7 +9,7 @@ import { Personaje, RespuestaApi } from '../interfaces/personaje.interface';
 })
 export class ApiService {
   private http = inject(HttpClient);
-  private url = 'https://rickandmortyapi.com/api/character';
+  private url = 'https://rickandmortyapi.com/api/character-invalido';
 
   getAll(pagina: number = 1): Observable<RespuestaApi> {
     return this.http.get<RespuestaApi>(`${this.url}?page=${pagina}`).pipe(
