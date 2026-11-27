@@ -1,0 +1,14 @@
+<div class="card">
+    <img [src]="personaje().image" [alt]="personaje().name">
+    <div class="card-info">
+        <h3> {{personaje().name}}</h3>
+        <p><strong> Especie: </strong> {{personaje().species}} </p>
+        <p>
+            <strong>Estado: </strong>
+            <span [class.alive]="personaje().status === 'Alive'"
+                  [class.dead]="personaje().status === 'Dead'">
+            {{ personaje().status}}
+          </span>
+        </p>
+    </div>
+</div>
