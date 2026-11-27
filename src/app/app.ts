@@ -1,11 +1,10 @@
-import { ApplicationConfig } from "@angular/core";
-import { provideRouter } from "@angular/router";
-import { provideHttpClient, withFetch } from "@angular/common/http";
-import { routes } from "./app.routes";
+import { Component } from "@angular/core";
+import { ListaComponent } from "./components/lista";
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    provideHttpClient(withFetch())
-  ]
-};
+@Component({
+  selector: 'app-root',
+  imports: [ListaComponent],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {}
