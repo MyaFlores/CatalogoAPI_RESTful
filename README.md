@@ -13,6 +13,8 @@
 
 ## Capturas
 
-1. Estado de Carga
-2. Lista de Personajes
-3. Estado de Error (URL inválida)
+1. Estado de carga y lista de personajes
+<img width="1248" height="816" alt="image" src="https://github.com/user-attachments/assets/9d02d4e2-4e41-4cf4-a2a8-a89c47810a97" />
+
+2. Estado de Error (URL inválida)
+<img width="1310" height="156" alt="image" src="https://github.com/user-attachments/assets/b8fe26dc-f114-447a-a08b-653ba186c44c" />
