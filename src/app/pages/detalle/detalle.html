@@ -1,1 +1,14 @@
-<p>detalle works!</p>
+<div class="detalle-container">
+  <button class="btn-volver" (click)="volver()">← Volver al catálogo</button>
+  
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (personaje()) {
+    <div class="detalle-card">
+      <img [src]="personaje()?.image" alt="">
+      <h2>{{ personaje()?.name }}</h2>
+      <p><strong>Estado:</strong> {{ personaje()?.status }}</p>
+      <p><strong>Especie:</strong> {{ personaje()?.species }}</p>
+    </div>
+  }
+</div>

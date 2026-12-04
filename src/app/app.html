@@ -1,1 +1,15 @@
-<app-lista></app-lista>
+<nav class="navbar">
+  <a routerLink="/inicio" routerLinkActive="activo">Inicio</a>
+  <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
+  <a routerLink="/admin" routerLinkActive="activo">Admin</a>
+  
+  @if (authService.isLoggedIn()) {
+    <button class="btn-logout" (click)="cerrarSesion()">Cerrar Sesión</button>
+  } @else {
+    <a routerLink="/login" routerLinkActive="activo">Login</a>
+  }
+</nav>
+
+<main class="content">
+  <router-outlet />
+</main>
