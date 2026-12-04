@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth';
   selector: 'app-login',
   imports: [ReactiveFormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.css'
+  styleUrl: './login.css',
 })
 export class LoginComponent {
   private fb = inject(FormBuilder);
@@ -18,18 +18,24 @@ export class LoginComponent {
 
   form = this.fb.group({
     usuario: ['', Validators.required],
-    password: ['', Validators.required]
+    password: ['', Validators.required],
   });
 
-  ingresar() {
-    if (this.form.valid) {
-      const { usuario, password } = this.form.value;
-      const ok = this.auth.login(usuario!, password!);
-      if (ok) {
-        this.router.navigate(['/admin']);
-      } else {
-        this.error = 'Credenciales incorrectas (usa admin / 1234)';
-      }
+  ingresar(): void {
+    this.error = '';
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const { usuario, password } = this.form.value;
+    const ok = this.auth.login(usuario ?? '', password ?? '');
+
+    if (ok) {
+      this.router.navigate(['/admin']);
+    } else {
+      this.error = 'Credenciales incorrectas (usa admin / 1234)';
     }
   }
 }

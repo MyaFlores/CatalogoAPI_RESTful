@@ -1,14 +1,13 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApiService } from '../../services/api';
 import { Personaje } from '../../interfaces/personaje.interface';
-import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-detalle',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './detalle.html',
-  styleUrl: './detalle.css'
+  styleUrl: './detalle.css',
 })
 export class DetalleComponent implements OnInit {
   private apiService = inject(ApiService);
@@ -16,18 +15,25 @@ export class DetalleComponent implements OnInit {
 
   // El ID viene directo de la URL (ej. /catalogo/1)
   id = input.required<string>();
-  
+
   personaje = signal<Personaje | null>(null);
   error = signal<string | null>(null);
 
   ngOnInit(): void {
-    this.apiService.getById(+this.id()).subscribe({
+    const idNumero = Number(this.id());
+    if (!Number.isInteger(idNumero) || idNumero <= 0) {
+      this.error.set('El identificador del personaje no es válido.');
+      return;
+    }
+
+    this.apiService.getById(idNumero).subscribe({
       next: (data) => this.personaje.set(data),
-      error: () => this.error.set('El personaje no existe o hubo un error.')
+      error: (err: Error) =>
+        this.error.set(err?.message || 'El personaje no existe o hubo un error.'),
     });
   }
 
-  volver() {
+  volver(): void {
     this.router.navigate(['/catalogo']);
   }
 }

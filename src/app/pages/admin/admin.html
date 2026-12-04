@@ -1,3 +1,4 @@
 <h2>Panel de Administración</h2>
-<p>Escribe algo e intenta cambiar de pestaña para ver el CanDeactivate en acción.</p>
-<input type="text" placeholder="Escribe aquí..." (input)="alEscribir()">
+<p>Escribe algo e intenta cambiar de ruta para ver el CanDeactivate en acción.</p>
+<input type="text" placeholder="Escribe aquí..." (input)="alEscribir($event)" />
+<button type="button" (click)="guardarCambios()">Guardar</button>
