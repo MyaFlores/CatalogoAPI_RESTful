@@ -13,15 +13,19 @@ export class ApiService {
 
   getAll(pagina: number = 1): Observable<RespuestaApi> {
     return this.http.get<RespuestaApi>(`${this.url}?page=${pagina}`).pipe(
-      catchError(err => {
-        console.error('Error en la peticion:', err);
-        return throwError(() => new Error('No se puede ontener la infomacion de la API'));
+      catchError((err) => {
+        console.error('Error en la petición:', err);
+        return throwError(() => new Error('No se pudo obtener la información de la API'));
       })
     );
   }
 
-  getById(id: number): Observable<Personaje>{
-    return this.http.get<Personaje>(`${this.url}/${id}`);
+  getById(id: number): Observable<Personaje> {
+    return this.http.get<Personaje>(`${this.url}/${id}`).pipe(
+      catchError((err) => {
+        console.error('Error al obtener el personaje:', err);
+        return throwError(() => new Error('No se pudo obtener el detalle del personaje'));
+      })
+    );
   }
 }
-

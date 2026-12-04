@@ -1,9 +1,17 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './admin.html',
-  styleUrl: './admin.css',
+  styleUrl: './admin.css'
 })
-export class Admin {}
+export class AdminComponent {
+  hayCambios = false;
+
+  // Se activa cuando el usuario escribe
+  alEscribir() {
+    this.hayCambios = true;
+  }
+}
