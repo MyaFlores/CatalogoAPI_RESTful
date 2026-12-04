@@ -16,10 +16,10 @@ export const routes: Routes = [
   {
     path: 'admin',
     // CARGA DIFERIDA: Solo se descarga si el guard nos deja entrar
-    loadComponent: () => import('./pages/admin/admin').then(m => m.AdminComponent),
+    loadComponent: () => import('./pages/admin/admin').then((m) => m.AdminComponent),
     canActivate: [authGuard],
     canDeactivate: [cambiosGuard],
-    title: 'Panel de Administración'
+    title: 'Panel de Administración',
   },
-  { path: '**', component: NoEncontrado, title: 'Página no encontrada' }
+  { path: '**', component: NoEncontrado, title: 'Página no encontrada' },
 ];
