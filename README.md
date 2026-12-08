@@ -29,9 +29,9 @@ La interfaz fue verificada en las herramientas de desarrollo del navegador (DevT
 
 | Resolución | Dispositivo de referencia | Captura |
 | :--- | :--- | :--- |
-| **375 px** | Móvil (1 columna `col-12` + menú hamburguesa `ngbCollapse`) | ![Vista móvil 375px](<img width="505" height="760" alt="image" src="https://github.com/user-attachments/assets/ec139c25-c9d7-4a1a-b973-cf4f3761b2c4" />) |
-| **768 px** | Tablet (2 columnas `col-sm-6` / 3 columnas `col-md-4`) | ![Vista tablet 768px](<img width="771" height="762" alt="image" src="https://github.com/user-attachments/assets/bc14d2c9-65a1-4455-b961-a1ee4c79c766" />) |
-| **1280 px** | Escritorio (4 columnas `col-lg-3` + barra de navegación expandida) | ![Vista escritorio 1280px](<img width="1895" height="862" alt="image" src="https://github.com/user-attachments/assets/40a74c86-7d90-47ef-b824-edd1da93b1e9" />) |
+| **375 px** | Móvil (1 columna `col-12` + menú hamburguesa `ngbCollapse`) | (<img width="505" height="760" alt="image" src="https://github.com/user-attachments/assets/ec139c25-c9d7-4a1a-b973-cf4f3761b2c4" />) |
+| **768 px** | Tablet (2 columnas `col-sm-6` / 3 columnas `col-md-4`) | (<img width="771" height="762" alt="image" src="https://github.com/user-attachments/assets/bc14d2c9-65a1-4455-b961-a1ee4c79c766" />) |
+| **1280 px** | Escritorio (4 columnas `col-lg-3` + barra de navegación expandida) |(<img width="1895" height="862" alt="image" src="https://github.com/user-attachments/assets/40a74c86-7d90-47ef-b824-edd1da93b1e9" />) |
 
 ---
 
