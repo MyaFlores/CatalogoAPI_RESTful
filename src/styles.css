@@ -1,1 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@keyframes desvanecer {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Transiciones de página (View Transitions - Opción A) */
+::view-transition-old(root) {
+  animation: 200ms ease-out both desvanecer;
+}
+
+::view-transition-new(root) {
+  animation: 300ms ease-in both aparecer;
+}
+
+/* Clases para comparativo CSS nativo (Paso 12: animate.enter / animate.leave) */
+.entrar {
+  animation: aparecer 300ms ease-out;
+}
+
+.salir {
+  animation: desvanecer 250ms ease-in forwards;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

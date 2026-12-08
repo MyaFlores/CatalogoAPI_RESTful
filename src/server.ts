@@ -5,6 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import '@angular/localize/init';
 import { join } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');

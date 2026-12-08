@@ -14,4 +14,21 @@
     </p>
     <a [routerLink]="['/catalogo', personaje().id]">Ver detalle</a>
   </div>
+  <div class="card h-100 shadow-sm border-0 transition-hover">
+  <img [src]="personaje().image" class="card-img-top" [alt]="personaje().name">
+  <div class="card-body">
+    <h5 class="card-title fw-bold">{{ personaje().name }}</h5>
+    <p class="card-text text-muted mb-2">{{ personaje().species }}</p>
+    <!-- Badge de estado con colores de Bootstrap -->
+    <span class="badge rounded-pill" 
+          [class.bg-success]="personaje().status === 'Alive'" 
+          [class.bg-danger]="personaje().status === 'Dead'"
+          [class.bg-secondary]="personaje().status === 'unknown'">
+      {{ personaje().status }}
+    </span>
+  </div>
+  <div class="card-footer bg-white border-top-0 pb-3">
+    <a [routerLink]="['/catalogo', personaje().id]" class="btn btn-outline-primary w-100">Ver Detalle</a>
+  </div>
+</div>
 </div>

@@ -1,0 +1,15 @@
+.detalle-card {
+  max-width: 720px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detalle-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.detalle-img {
+  min-height: 260px;
+  object-fit: cover;
+}

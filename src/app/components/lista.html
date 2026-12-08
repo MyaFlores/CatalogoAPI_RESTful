@@ -1,22 +1,85 @@
-<div class="lista-container">
-  <h2>Catálogo de personajes</h2>
+<h2 class="mb-4">Catálogo de Personajes</h2>
 
-  @if (cargando()) {
-    <div class="estado cargando">
-      <p>Cargando personajes...</p>
-    </div>
-  } @else if (error()) {
-    <div class="estado error">
-      <p>{{ error() }}</p>
-      <button type="button" (click)="cargarPersonajes()">Reintentar</button>
-    </div>
-  } @else {
-    <div class="grid-personajes">
-      @for (p of personajes(); track p.id) {
-        <app-tarjeta [personaje]="p" />
-      } @empty {
-        <p>No hay resultados</p>
-      }
-    </div>
-  }
-</div>
+@if (cargando()) {
+  <div class="alert alert-info">Cargando personajes...</div>
+} @else if (error()) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center">
+    <span>{{ error() }}</span>
+    <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargarPersonajes(paginaActual)">
+      Reintentar
+    </button>
+  </div>
+} @else {
+  <div class="row g-3" [@listaAnimacion]="personajes().length">
+    @for (p of personajes(); track p.id) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3" [@tarjetaSalida]>
+        <div class="card h-100 shadow-sm">
+          <img [src]="p.image" class="card-img-top" [alt]="p.name" />
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text text-muted mb-2">{{ p.species }}</p>
+            <span
+              class="badge"
+              [class.bg-success]="p.status === 'Alive'"
+              [class.bg-danger]="p.status === 'Dead'"
+              [class.bg-secondary]="p.status !== 'Alive' && p.status !== 'Dead'"
+            >
+              {{ p.status }}
+            </span>
+          </div>
+          <div class="card-footer bg-white border-0 d-flex justify-content-between pb-3">
+            <a
+              [routerLink]="['/catalogo', p.id]"
+              class="btn btn-sm btn-outline-primary"
+              ngbTooltip="Ver ficha completa"
+            >
+              Ver detalle
+            </a>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              ngbTooltip="Quitar del listado"
+              (click)="confirmarQuitar(p, modalQuitar)"
+            >
+              Quitar
+            </button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <div class="alert alert-secondary text-center">No hay personajes en esta página.</div>
+      </div>
+    }
+  </div>
+
+  <!-- Paginación con ngbPagination -->
+  <div class="d-flex justify-content-center mt-4">
+    <ngb-pagination
+      [(page)]="paginaActual"
+      [pageSize]="20"
+      [collectionSize]="totalPersonajes"
+      [maxSize]="5"
+      [rotate]="true"
+      [boundaryLinks]="true"
+      (pageChange)="cargarPersonajes($event)"
+    />
+  </div>
+}
+
+<!-- Modal de confirmación para quitar tarjeta -->
+<ng-template #modalQuitar let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Quitar personaje</h5>
+    <button type="button" class="btn-close" aria-label="Cerrar" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <p class="mb-0">
+      ¿Deseas quitar a <strong>{{ personajeAEliminar()?.name }}</strong> de la vista actual?
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancelar</button>
+    <button type="button" class="btn btn-danger" (click)="modal.close(true)">Quitar</button>
+  </div>
+</ng-template>

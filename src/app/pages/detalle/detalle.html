@@ -1,14 +1,44 @@
-<div class="detalle-container">
-  <button type="button" class="btn-volver" (click)="volver()">← Volver al catálogo</button>
+<div class="container py-4">
+  <button type="button" class="btn btn-outline-secondary mb-4" (click)="volver()">
+    ← Volver al catálogo
+  </button>
 
   @if (error()) {
-    <p class="error">{{ error() }}</p>
+    <div class="alert alert-danger" role="alert">
+      {{ error() }}
+    </div>
   } @else if (personaje(); as p) {
-    <div class="detalle-card">
-      <img [src]="p.image" [alt]="p.name" />
-      <h2>{{ p.name }}</h2>
-      <p><strong>Estado:</strong> {{ p.status }}</p>
-      <p><strong>Especie:</strong> {{ p.species }}</p>
+    <div class="card shadow-sm mx-auto detalle-card overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5">
+          <img
+            [src]="p.image"
+            [alt]="p.name"
+            class="img-fluid w-100 h-100 detalle-img"
+          />
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4 d-flex flex-column justify-content-center h-100">
+            <h2 class="card-title mb-3">{{ p.name }}</h2>
+
+            <p class="card-text mb-2">
+              <strong>Estado:</strong>
+              <span
+                class="badge ms-1"
+                [class.bg-success]="p.status === 'Alive'"
+                [class.bg-danger]="p.status === 'Dead'"
+                [class.bg-secondary]="p.status !== 'Alive' && p.status !== 'Dead'"
+              >
+                {{ p.status }}
+              </span>
+            </p>
+
+            <p class="card-text mb-0">
+              <strong>Especie:</strong> {{ p.species }}
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   }
 </div>
